@@ -13,4 +13,4 @@ done:    djnz loop
          jp dos
 
 msg:     defm 'I will not throw paper airplanes in class.',$0d,0
-	     end start
+         end start
