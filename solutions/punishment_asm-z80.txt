@@ -1,18 +1,16 @@
-         org 07d00h
-display: equ 0033h
-         ld bc,0F402h
-outer:   ld hl,msg
+vdline   equ $4467
+dos      equ $402d
 
-inner:   ld a,(hl)
-         cp 0
-         jp z, done
-         call display
-         inc hl
-         jr inner
+         org $5200
 
-done:    djnz outer
+start:   ld bc,$f402
+
+loop:    ld hl, msg
+         call vdline
+done:    djnz loop
          dec c
-         jr nz,outer
-         ret
+         jr nz,loop
+         jp dos
 
-msg:     defm 'I will not throw paper airplanes in class.',0Dh,0
+msg:     defm 'I will not throw paper airplanes in class.',$0d,0
+	     end start
