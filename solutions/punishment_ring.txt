@@ -1,0 +1,3 @@
+for count = 1 to 500 
+    see "I will not throw paper airplanes in class." + nl
+next
