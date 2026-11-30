@@ -1,18 +1,18 @@
-;  ca65 syntax
-
-; Targeting Commodore computers
-.include "cbm_kernal.inc"
+;  ca65 syntax, targeting sim6502
+WRITE = $FFF7
 
 .segment "ZEROPAGE"
 ptr:             .res 2
 count:           .res 1
 
 .segment "RODATA"
-msg: .byte $0e,"I will not throw paper airplanes in class.",$0d,0
+msg: .byte "I will not throw paper airplanes in class.",$0a,0
 
 .segment "CODE"
 
-main:           lda #<msg   ; initialize pointer
+.import pushax
+.export _main
+_main:          lda #<msg   ; initialize pointer
                 sta ptr
                 lda #>msg
                 sta ptr+1
@@ -29,4 +29,32 @@ done:           dex
                 bne loop
                 dec count
                 bne loop
+                rts
+
+buffer:         .res 1
+CHROUT:                                ;  call write
+                sta buffer
+                pha
+                txa
+                pha
+                tya 
+                pha
+
+                lda #1                 ;  first param: fd = 1
+                ldx #0          
+                jsr pushax
+
+                lda #<buffer           ; second param: buf address
+                ldx #>buffer
+                jsr pushax
+
+                lda #$01              ; third param: count
+                ldx #$00
+                jsr WRITE
+
+                pla
+                tay
+                pla
+                tax
+                pla
                 rts

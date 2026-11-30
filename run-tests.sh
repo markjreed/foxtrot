@@ -61,6 +61,8 @@ for lang in "${languages[@]}"; do
       (act) result='[33mSKIP[0m';;
       (adb) compile=(gnat make "$f"); run=("./${f%.$ext}");;
       (awk) run=(awk -f ./"$f");;
+      (asm-6502) mv "$f" "${f%.$ext}.s"; compile=(cl65 -t sim6502 "${f%.$ext}.s"); run=(sim65 "./${f%.$ext}");;
+                
       (b) if ! type -p ybc >&/dev/null; then result='[33mSKIP[0m'; else compile=(bash -c "ybc -c "$PWD/$f"; clang -m32 $f.o /usr/local/opt/ybc/b-lib.o"); run=(./a.out); fi;;
       (bas) run=(basic "$f");;
       (bat) run=(4bat "$f");;
