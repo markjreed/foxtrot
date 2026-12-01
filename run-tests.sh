@@ -55,7 +55,7 @@ for lang in "${languages[@]}"; do
       run=("../run_$ext.sh" "$f" )
     else
       case "$ext" in
-      (11l) compile=(11l "$f"); run=("./${f%.$ext}");;
+      (11l) export CPATH=/opt/homebrew/include; compile=(11l "$f"); run=("./${f%.$ext}");;
       (4th) run=(4th cxq "$f");;
       (a68) run=(a68g "$f");;
       (act) result='[33mSKIP[0m';;
